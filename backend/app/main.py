@@ -3,6 +3,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.compliance.router import router as compliance_router
 from app.devin.router import router as devin_router
 from app.example.router import router as example_router
 from app.github.router import router as github_router
@@ -30,3 +31,4 @@ async def upstream_http_error(_: Request, exc: httpx.HTTPStatusError) -> JSONRes
 app.include_router(example_router)
 app.include_router(devin_router)
 app.include_router(github_router)
+app.include_router(compliance_router)

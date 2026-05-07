@@ -5,6 +5,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { AutoResolveProvider } from "@/components/auto-resolve-provider";
 import { MainHeader } from "@/components/main-header";
 import { AskPage } from "@/pages/ask-page";
+import { CoveragePage } from "@/pages/coverage-page";
 import { ReviewPage } from "@/pages/review-page";
 import { VulnerabilitiesPage } from "@/pages/vulnerabilities-page";
 
@@ -20,6 +21,7 @@ function App() {
               <Route path="/ask" element={<AskPage />} />
               <Route path="/review" element={<ReviewPage />} />
               <Route path="/vulnerabilities" element={<VulnerabilitiesPage />} />
+              <Route path="/coverage" element={<CoveragePage />} />
               <Route path="*" element={<Navigate to="/ask" replace />} />
             </Routes>
           </SidebarInset>

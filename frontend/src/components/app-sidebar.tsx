@@ -3,6 +3,7 @@ import {
   Sparkles,
   GitPullRequest,
   Bug,
+  ClipboardCheck,
   User,
 } from "lucide-react";
 import {
@@ -22,6 +23,7 @@ const navItems = [
   { label: "Ask", icon: Sparkles, path: "/ask" },
   { label: "Review", icon: GitPullRequest, path: "/review" },
   { label: "Vulnerabilities", icon: Bug, path: "/vulnerabilities" },
+  { label: "Test Coverage", icon: ClipboardCheck, path: "/coverage" },
 ];
 
 export function AppSidebar() {

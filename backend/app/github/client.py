@@ -58,10 +58,69 @@ class GitHubClient:
         resp.raise_for_status()
         return resp.json()
 
+    async def get_label(self, name: str) -> dict[str, Any] | None:
+        """Fetch a label by name, returning None when it does not exist."""
+        resp = await self._client.get(
+            f"/repos/{self.owner}/{self.repo}/labels/{name}"
+        )
+        if resp.status_code == 404:
+            return None
+        resp.raise_for_status()
+        return resp.json()
+
+    async def create_label(
+        self,
+        *,
+        name: str,
+        color: str,
+        description: str | None = None,
+    ) -> dict[str, Any]:
+        """Create an issue label in the configured repository."""
+        payload: dict[str, Any] = {"name": name, "color": color}
+        if description:
+            payload["description"] = description
+        resp = await self._client.post(
+            f"/repos/{self.owner}/{self.repo}/labels", json=payload
+        )
+        if resp.status_code == 422:
+            existing = await self.get_label(name)
+            if existing is not None:
+                return existing
+        resp.raise_for_status()
+        return resp.json()
+
+    async def ensure_label(
+        self,
+        *,
+        name: str,
+        color: str,
+        description: str | None = None,
+    ) -> dict[str, Any]:
+        """Return an existing label or create it when missing."""
+        existing = await self.get_label(name)
+        if existing is not None:
+            return existing
+        return await self.create_label(
+            name=name,
+            color=color,
+            description=description,
+        )
+
     async def get_issue(self, number: int) -> dict[str, Any]:
         """Fetch a single issue by number."""
         resp = await self._client.get(
             f"/repos/{self.owner}/{self.repo}/issues/{number}"
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+    async def add_labels_to_issue(
+        self, number: int, labels: list[str]
+    ) -> dict[str, Any]:
+        """Add labels to an issue, leaving existing labels in place."""
+        resp = await self._client.post(
+            f"/repos/{self.owner}/{self.repo}/issues/{number}/labels",
+            json={"labels": labels},
         )
         resp.raise_for_status()
         return resp.json()
