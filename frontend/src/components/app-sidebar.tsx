@@ -74,9 +74,9 @@ export function AppSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="George's Takehome" className="text-[12px] text-text-secondary [&_svg]:text-text-secondary">
+            <SidebarMenuButton tooltip="Onsite Demo" className="text-[12px] text-text-secondary [&_svg]:text-text-secondary">
               <User className="size-[18px]" />
-              <span>George's Takehome</span>
+              <span>Onsite Demo</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

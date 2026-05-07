@@ -1,8 +1,13 @@
-# Cognition Devin Solution
+# Cognition Onsite Demo
 
-Event-driven vulnerability remediation system for a fork of Apache Superset.
+Template app for Cognition onsite demo preparation, copied from the original
+event-driven vulnerability remediation take-home project.
 
-This project demonstrates how an engineering team can use the Devin API as an automation primitive: GitHub vulnerability issues are ingested into a dashboard, optionally trigger Devin remediation sessions automatically, and surface observable progress through issue status, Devin session links, PR links, webhook delivery state, and backend logs.
+The current preserved example demonstrates how an engineering team can use the
+Devin API as an automation primitive: GitHub vulnerability issues are ingested
+into a dashboard, optionally trigger Devin remediation sessions automatically,
+and surface observable progress through issue status, Devin session links, PR
+links, webhook delivery state, and backend logs.
 
 ## What Runs
 

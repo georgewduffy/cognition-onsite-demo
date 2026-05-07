@@ -1,0 +1,1 @@
+VULNERABILITY_LABEL = "vulnerability"

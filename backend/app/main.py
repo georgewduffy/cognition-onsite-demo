@@ -7,7 +7,7 @@ from app.devin.router import router as devin_router
 from app.example.router import router as example_router
 from app.github.router import router as github_router
 
-app = FastAPI(title="Cognition Devin Solution API")
+app = FastAPI(title="Cognition Onsite Demo API")
 
 app.add_middleware(
     CORSMiddleware,

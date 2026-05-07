@@ -8,7 +8,8 @@ from app.devin.auto_resolve import (
     set_auto_resolve_enabled,
 )
 from app.devin.client import DevinClient
-from app.devin.fix_issue import check_and_promote_fixed, get_statuses, start_fixes
+from app.devin.fix_orchestrator import start_fixes
+from app.devin.fix_polling import check_and_promote_fixed
 from app.devin.models import (
     AutoResolveState,
     CreateSessionRequest,

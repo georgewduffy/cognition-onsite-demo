@@ -1,7 +1,7 @@
 [project]
 name = "cognition-backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "Backend API for the Cognition onsite demo template"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
